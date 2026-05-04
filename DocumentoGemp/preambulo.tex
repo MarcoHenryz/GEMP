@@ -11,6 +11,7 @@
 \usepackage{amsfonts} % para formatacao de texto matematico
 \usepackage{amssymb}
 \usepackage{url}
+\usepackage{listings}
 \usepackage{hyperref}
 \usepackage{setspace}
 \usepackage[parfill]{parskip} % para espaçamento no texto entre paragrafos
@@ -18,3 +19,17 @@
 %\usepackage[style=authoryear]{biblatex} % tomar cuidado que biblatex não tem suporte para o latin e pode exigir recompilacao do bib
 \usepackage{csquotes}
 %\addbibresource{learnlatex.bib} %file of reference
+%
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{red},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  frame=single,
+  breaklines=true,
+  tabsize=2,
+  showstringspaces=false
+}

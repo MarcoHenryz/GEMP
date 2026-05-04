@@ -1,0 +1,85 @@
+\section{Grafo - Representações}
+
+Existem várias manerias de se representar grafos em algoritmos. A escolha da estrutura de dados a ser utilizada vai depender do tamanho do grafo e da maneira que o algoritmo processa ele. As 3 principais formas de representação são
+
+\subsection{Lista de Adjacência}
+
+Na representação por lista de adjacência, para cada nó $x$ do grafo é atribuído uma lista que consiste dos nós que ele tem um caminho começando de $x$. Muitos algoritmos podem ser implementados de forma eficiente utilizando lista de adjacência.
+
+Uma forma conveniente de armazenar uma lista de adjacência é declarar um array de vetores;
+
+\begin{lstlisting}[language=C++]
+  vector<int> adj[N];
+
+  adj[i].push_back(j);
+\end{lstlisting}
+
+Para um grafo que possui pesos, a estrutura pode ser a seguinte
+
+\begin{lstlisting}[language=C++]
+
+vector<pair<int,int>> adj[N];
+\end{lstlisting}
+
+O benefício de usar lista de adjacência é que podemos achar os nós que podemos mover para a partir de um nó.
+
+\begin{lstlisting}
+
+for(auto u : adj[s]){
+  // processa o nó u
+}
+\end{lstlisting}
+
+\subsection{Matriz de adjacência}
+
+A \textbf{matriz de adjacência} é um array bidimensional que indica quais conexões grafo contém, podemos ver de forma rápida se existe ou não um caminho entre dois nós.
+
+\begin{lstlisting}
+
+int adj[N][N];
+  
+\end{lstlisting}
+
+Dessa forma para ver se existe um caminho entre os nós $i$ e $j$ , basta acessar $adj[i][j]$ e ver se é igual a $1$ ou igual a $0$.
+
+Se o grafo tiver pesos a representação em matriz de adjacência armazena o peso entre dois nós na posição da matriz
+
+Se o grafo for muito grande não é recomendado utilizar essa representação porque a maioria das posições vai ser zero, logo estaremos gastando memória atoa.
+
+\subsection{Lista de caminhos}
+
+Nessa representação, armazenados todas as caminhos entre dois nós que o grafo possui em uma lista, com alguma ordem lógica. Essa é uma boa forma de representar o grafo se o algoritmo processa todos os caminhos do grafo e não precisa achar caminhos a partir de um nó específico.
+
+\begin{lstlisting}
+
+vector<pair<int,int>> caminhos;
+caminhos.push_back({i,j});
+caminhos.push_back(make_pair(i,j));
+  
+\end{lstlisting}
+
+Se o grafo tiver peso podemos fazer da seguinte forma
+
+\begin{lstlisting}
+
+vector<tuple<int,int,int>> caminhos;
+caminhos.push_back({i,j,k});
+caminhos.push_back(make_tuple(i,j,k));
+  
+\end{lstlisting}
+
+
+\section{Aplicações}
+
+As principais aplicações dos algoritmos de DFS e BFS são para:
+
+\begin{enumerate}
+
+  \item Verificar se um grafo é conexo (AMBOS)
+  \item Achar ciclos em um grafo (DFS)
+  \item Achar quantidade de componentes conexas
+  
+\end{enumerate}
+
+
+
