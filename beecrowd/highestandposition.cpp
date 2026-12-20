@@ -1,3 +1,4 @@
+
 #include <bits/stdc++.h>
 
 using namespace std;
@@ -15,14 +16,24 @@ typedef vector<pair<int, int>> vpi;
 #define PB push_back
 #define MP make_pair
 
-#define REP(i, a, b) for (int i = a; i <= b; i++)
+#define REP(i, a, b) for (int i = a; i < b; i++)
 
 int main() {
 
-  ios::sync_with_stdio(0);
-  cin.tie(0);
+  int maior, input;
+  cin >> maior;
+  int j = 1;
 
-  vi v;
+  REP(i, 2, 101) {
+    cin >> input;
+    if (input > maior) {
+      maior = input;
+      j = i;
+    }
+  }
+
+  cout << maior << endl;
+  cout << j << endl;
 
   return 0;
 }

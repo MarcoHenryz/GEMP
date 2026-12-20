@@ -23,5 +23,13 @@ int main() {
   ios::sync_with_stdio(0);
   cin.tie(0);
 
+  int input;
+
+  cin >> input;
+
+  for (int i = 1; i <= input; i += 2) {
+    cout << i << endl;
+  }
+
   return 0;
 }
